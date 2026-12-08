@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrossLens · 跨镜头检索工作台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark">C</span>
+            <span><strong>CrossLens</strong><small>检索工作台</small></span>
+        </a>
+        <nav>
+            <a class="{{ 'active' if active == 'search' }}" href="{{ url_for('index') }}">新建检索</a>
+            <a class="{{ 'active' if active == 'history' }}" href="{{ url_for('history') }}">检索记录</a>
+        </nav>
+        <div class="privacy-card">
+            <span class="status-dot"></span>
+            <div><strong>演示环境</strong><small>结果仅供人工复核</small></div>
+        </div>
+    </aside>
+
+    <main>
+        {% if (active == 'search' or detail) %}
+        {% if active == 'search' and not detail %}
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">人员检索辅助</p>
+                <h1>新建检索任务</h1>
+            </div>
+            <span class="role-chip">检索操作员</span>
+        </header>
+
+        <section class="notice">
+            <strong>使用说明</strong>
+            候选结果用于缩小人工排查范围，不代表身份确认。最终结论须由具备权限的人员复核。
+        </section>
+        {% endif %}
+
+        {% if error %}
+        <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        {% if not record %}
+        <section class="search-layout">
+            <form class="panel search-form" action="{{ url_for('search') }}" method="post" enctype="multipart/form-data">
+                <div class="panel-heading">
+                    <div><span class="step">1</span><div><h2>上传目标图片</h2><p>支持 PNG、JPG、JPEG、BMP</p></div></div>
+                </div>
+                <label class="upload-zone" for="file">
+                    <input id="file" type="file" name="file" accept=".png,.jpg,.jpeg,.bmp" required>
+                    <span class="upload-icon">↑</span>
+                    <strong>点击或拖拽图片到此处</strong>
+                    <small>建议使用清晰、无遮挡的正面或侧面图片</small>
+                </label>
+                <div class="filters">
+                    <label>摄像头范围
+                        <select name="camera">
+                            <option value="all">全部摄像头</option>
+                            <option value="c1">CAM-01</option>
+                            <option value="c2">CAM-02</option>
+                            <option value="c3">CAM-03</option>
+                            <option value="c4">CAM-04</option>
+                            <option value="c5">CAM-05</option>
+                        </select>
+                    </label>
+                    <label>候选数量
+                        <select name="top_k">
+                            <option value="8">Top 8</option>
+                            <option value="12" selected>Top 12</option>
+                            <option value="16">Top 16</option>
+                            <option value="24">Top 24</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="primary-button" type="submit">开始检索</button>
+            </form>
+            <aside class="panel guide">
+                <h3>检索助手说明</h3>
+                <ol>
+                    <li><span>视觉模型</span>提取目标特征并排序候选</li>
+                    <li><span>筛选规则</span>限制摄像头范围和候选数量</li>
+                    <li><span>人工复核</span>确认、排除或标记待复核</li>
+                </ol>
+            </aside>
+        </section>
+        {% endif %}
+
+        {% if record %}
+        <section class="results-header">
+            <div>
+                <p class="eyebrow">检索编号 · {{ record.id }}</p>
+                <h2>候选结果</h2>
+            </div>
+            <div class="result-actions">
+                <span class="status-badge pending">
+                    {% if record.status == 'pending_review' %}待人工复核
+                    {% elif record.status == 'confirmed_review' %}已提交人工复核
+                    {% elif record.status == 'excluded' %}已排除
+                    {% elif record.status == 'model_unavailable' %}模型不可用
+                    {% else %}需进一步复核{% endif %}
+                </span>
+                {% if record.model_status == 'demo' %}<span class="status-badge fallback">演示模式</span>{% endif %}
+                {% if record.model_status == 'unavailable' %}<span class="status-badge error-badge">未生成候选</span>{% endif %}
+            </div>
+        </section>
+
+        <section class="result-layout">
+            <aside class="panel query-panel">
+                <h3>目标图片</h3>
+                <img src="{{ url_for('static', filename='query/' + record.query_image) }}" alt="检索目标">
+                <dl>
+                    <div><dt>检索时间</dt><dd>{{ record.created_at }}</dd></div>
+                    <div><dt>摄像头范围</dt><dd>{{ record.camera_filter }}</dd></div>
+                    <div><dt>候选数量</dt><dd>{{ record.candidates|length }}</dd></div>
+                </dl>
+                <div class="agent-summary">
+                    <span>检索助手</span>
+                    <p>{{ record.summary }}</p>
+                </div>
+            </aside>
+
+            <div class="candidate-section">
+                <div class="candidate-toolbar">
+                    <strong>{{ record.candidates|length }} 个候选</strong>
+                    {% if record.model_status == 'demo' %}<span>演示候选按图库文件名规则排列</span>
+                    {% elif record.model_status == 'ok' %}<span>按特征距离排序，不代表相似度概率</span>{% endif %}
+                </div>
+                {% if record.model_status == 'unavailable' %}
+                <div class="empty-state model-error">
+                    <strong>视觉模型当前不可用</strong>
+                    <p>系统没有使用文件名或随机顺序伪造候选结果。</p>
+                    {% if record.model_error %}<small>{{ record.model_error }}</small>{% endif %}
+                </div>
+                {% elif record.candidates %}
+                <div class="candidate-grid">
+                    {% for candidate in record.candidates %}
+                    <article class="candidate-card">
+                        <div class="rank">{{ loop.index }}</div>
+                        <img src="{{ url_for('gallery_image', filename=candidate.filename) }}" alt="候选图片">
+                        <div class="candidate-info">
+                            <span class="rank-label {{ 'high' if candidate.rank_label == '高排序' else ('mid' if candidate.rank_label == '中排序' else 'low') }}">
+                                {{ candidate.rank_label }}
+                            </span>
+                            <dl>
+                                <div><dt>摄像头</dt><dd>{{ candidate.camera|upper }}</dd></div>
+                                <div><dt>排序位次</dt><dd>#{{ candidate.rank }}</dd></div>
+                                <div><dt>特征距离</dt><dd>{% if candidate.distance is not none %}{{ candidate.distance }}{% else %}演示排序{% endif %}</dd></div>
+                            </dl>
+                            <form class="candidate-review-form" action="{{ url_for('candidate_review', record_id=record.id) }}" method="post">
+                                <input type="hidden" name="filename" value="{{ candidate.filename }}">
+                                <select name="status" aria-label="候选复核状态">
+                                    <option value="confirmed" {% if candidate.review_status == 'confirmed' %}selected{% endif %}>确认候选</option>
+                                    <option value="needs_review" {% if candidate.review_status == 'needs_review' %}selected{% endif %}>继续复核</option>
+                                    <option value="excluded" {% if candidate.review_status == 'excluded' %}selected{% endif %}>排除候选</option>
+                                </select>
+                                <input name="note" value="{{ candidate.review_note or '' }}" placeholder="复核备注">
+                                <button type="submit" class="secondary-button">保存</button>
+                            </form>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <strong>未找到候选</strong>
+                    <p>建议检查图片清晰度或扩大摄像头范围。</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        {% if detail or record %}
+        <section class="review-bar">
+            <div><strong>人工复核</strong><small>请确认候选是否值得进一步核查</small></div>
+            <form action="{{ url_for('review', record_id=record.id) }}" method="post">
+                <button name="status" value="excluded" class="secondary-button">排除候选</button>
+                <button name="status" value="needs_review" class="secondary-button">需要复核</button>
+                <button name="status" value="confirmed_review" class="primary-button">提交人工复核</button>
+            </form>
+            <form action="{{ url_for('delete_record', record_id=record.id) }}" method="post" onsubmit="return confirm('删除本次检索及上传图片？');">
+                <button type="submit" class="danger-button">删除数据</button>
+            </form>
+        </section>
+        {% endif %}
+        {% endif %}
+        {% endif %}
+
+        {% if active == 'history' and not detail %}
+        <header class="topbar">
+            <div><p class="eyebrow">审计与复核</p><h1>检索记录</h1></div>
+        </header>
+        <div class="filter-tabs">
+            <a class="{{ 'active' if status == 'all' }}" href="{{ url_for('history', status='all') }}">全部</a>
+            <a class="{{ 'active' if status == 'pending_review' }}" href="{{ url_for('history', status='pending_review') }}">待复核</a>
+            <a class="{{ 'active' if status == 'confirmed_review' }}" href="{{ url_for('history', status='confirmed_review') }}">已复核</a>
+            <a class="{{ 'active' if status == 'excluded' }}" href="{{ url_for('history', status='excluded') }}">已排除</a>
+            <a class="{{ 'active' if status == 'needs_review' }}" href="{{ url_for('history', status='needs_review') }}">需复核</a>
+        </div>
+        <section class="panel history-table">
+            <table>
+                <thead><tr><th>检索编号</th><th>创建时间</th><th>范围</th><th>候选数</th><th>状态</th><th></th></tr></thead>
+                <tbody>
+                {% for item in records %}
+                <tr>
+                    <td><strong>{{ item.id }}</strong></td>
+                    <td>{{ item.created_at }}</td>
+                    <td>{{ item.camera_filter }}</td>
+                    <td>{{ item.candidate_count }}</td>
+                    <td>
+                        <span class="status-badge {{ 'success' if item.status == 'confirmed_review' else ('muted' if item.status == 'excluded' else ('error-badge' if item.status == 'model_unavailable' else 'pending')) }}">
+                        {% if item.status == 'confirmed_review' %}已提交复核
+                        {% elif item.status == 'excluded' %}已排除
+                        {% elif item.status == 'needs_review' %}需进一步复核
+                        {% elif item.status == 'model_unavailable' %}模型不可用
+                        {% else %}待人工复核{% endif %}
+                        </span>
+                    </td>
+                    <td><a class="text-link" href="{{ url_for('record_detail', record_id=item.id) }}">查看</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-row">暂无检索记录</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+    </main>
+
+    <button class="assistant-fab" id="assistantFab" aria-label="打开检索助手">?</button>
+    <aside class="assistant" id="assistant">
+        <div class="assistant-header"><strong>检索助手</strong><button id="assistantClose" type="button">×</button></div>
+        <div class="assistant-messages" id="assistantMessages">
+            <p>你好，我可以解释筛选、隐私和人工复核流程。</p>
+        </div>
+        <form id="assistantForm">
+            <input id="assistantInput" placeholder="问一问检索助手..." autocomplete="off">
+            <button type="submit">发送</button>
+        </form>
+    </aside>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

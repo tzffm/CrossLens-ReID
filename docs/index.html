@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="体验 CrossLens 跨镜头检索工作台的摄像头筛选、候选对照和人工复核流程。">
+  <title>CrossLens · 跨镜头检索工作台</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="showcase.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="CrossLens 展示页首页"><i class="brandmark" aria-hidden="true"></i>CrossLens</a>
+      <nav aria-label="页面导航"><a href="#workspace">检索演示</a><a href="#about">项目介绍</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><i aria-hidden="true"></i> PERSON RE-IDENTIFICATION</p>
+          <h1>跨镜头检索工作台</h1>
+          <p class="lead">从一张目标图出发，在多个镜头的候选中比对线索，记录人工复核结果。</p>
+        </div>
+        <div class="lens-art" aria-hidden="true"><i></i><i></i><span>CrossLens / AlignedReID++</span></div>
+      </div>
+    </section>
+    <section class="workspace wrap" id="workspace" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div><h2 id="demo-title">候选对照</h2><p>交互演示使用合成插画和预设排序。复核操作仅在当前页面生效。</p></div>
+        <label class="filter">摄像头范围<select id="camera"><option value="all">全部摄像头</option><option>CAM-01</option><option>CAM-02</option><option>CAM-03</option></select></label>
+      </div>
+      <noscript>请启用 JavaScript 以浏览合成候选并体验复核操作。</noscript>
+      <div class="work-grid">
+        <article class="query card">
+          <header><h3>目标图</h3><span>QUERY</span></header>
+          <div class="frame query-frame"><canvas id="query" width="480" height="492" aria-label="目标插画，橙色夹克、深色长裤和浅色挎包" role="img"></canvas></div>
+          <div class="query-caption"><strong>查询样本 Q-01</strong><small>橙色夹克 · 浅色挎包</small></div>
+        </article>
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-heading"><h3 id="results-title">检索候选</h3><span id="count" aria-live="polite"></span></div>
+          <div id="candidates" class="candidates"></div>
+        </section>
+      </div>
+      <p class="review-message" id="message" role="status"></p>
+    </section>
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">项目介绍</h2>
+      <div class="about-grid">
+        <article><h3>视觉检索</h3><p>本地工作台通过 AlignedReID++ 提取行人特征，在指定摄像头范围内按特征距离返回候选，供操作员逐项比对。</p></article>
+        <article><h3>人工复核</h3><p>操作员可以确认候选、排除候选或标记继续复核，并记录依据。候选位次用于安排核查顺序，身份判定仍需独立证据。</p></article>
+        <article><h3>记录追溯</h3><p>Flask 工作台通过 SQLite 保存查询条件、候选及复核备注，支持按状态回查记录，也可删除本次检索和上传的目标图。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">CrossLens <span>跨镜头检索辅助工作台</span></footer>
+</body>
+</html>
