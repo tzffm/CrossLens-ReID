@@ -2,11 +2,28 @@
 
 审核人员上传一张目标图片后，CrossLens 会在多个摄像头的图库中检索外观相近的候选。审核人员可以缩小摄像头范围，逐张查看排序依据，标记需要跟进的候选，再从历史记录中找回复核备注。
 
-[在线体验摄像头筛选与候选复核](https://tzffm.github.io/CrossLens-ReID/) · [产品设计与评估记录](docs/AI_PRODUCT_CASE.md)
+[浏览真实运行截图](https://tzffm.github.io/CrossLens-ReID/) · [产品设计与评估记录](docs/AI_PRODUCT_CASE.md)
 
-[![CrossLens 展示界面预览](docs/preview.png)](https://tzffm.github.io/CrossLens-ReID/)
+[![候选结果界面，展示模型检索返回的图片、来源摄像头、特征距离和人工复核控件](docs/search-results.png)](docs/search-results.png)
 
-展示页使用合成插画和预设排序。下载或克隆仓库后，也可以用浏览器打开 [docs/index.html](docs/index.html) 离线体验。
+截图采集时，将 5 张公开样图接入本地工作台的图库，用项目权重检索一张撑伞行走的照片。模型返回的前三项都是同组连拍中的其他曝光帧，首位特征距离为 `0.036924`。样图缺少摄像头编号，界面显示 `UNKNOWN`。点击截图可放大查看候选与复核控件。
+
+步行照片裁自 Eadweard Muybridge 的《Woman Opening Parasol》第 38 版，另外两张候选为 scikit-image 的 `astronaut` 和 `camera` 示例照片。[大都会艺术博物馆藏品原图](https://www.metmuseum.org/art/collection/search/268623) · [scikit-image 照片来源](https://scikit-image.org/docs/stable/api/skimage.data.html)
+
+<details>
+<summary>查看新建检索和复核记录截图</summary>
+
+**新建检索**　选择目标图片、摄像头范围和候选数量。
+
+[![新建检索页面，包含图片上传区与检索条件](docs/preview.png)](docs/preview.png)
+
+**检索记录**　审核人员可以按复核状态筛选任务，打开详情回看候选与备注。
+
+[![检索记录页面，展示本次运行产生的记录](docs/review-history.png)](docs/review-history.png)
+
+</details>
+
+下载或克隆仓库后，用浏览器打开 [docs/index.html](docs/index.html) 即可离线浏览这三张截图。要上传自己的图片、检索和复核，请按下方步骤启动工作台。
 
 ## 工作台能做什么
 
