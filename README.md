@@ -4,11 +4,11 @@
 
 [浏览真实运行截图](https://tzffm.github.io/CrossLens-ReID/) · [产品设计与评估记录](docs/AI_PRODUCT_CASE.md)
 
-[![候选结果界面，展示模型检索返回的图片、来源摄像头、特征距离和人工复核控件](docs/search-results.png)](docs/search-results.png)
+[![Market-1501 查询结果，首位候选来自摄像头 C5，旁边可见特征距离与人工复核控件](docs/market1501-results.png)](docs/market1501-results.png)
 
-截图采集时，将 5 张公开样图接入本地工作台的图库，用项目权重检索一张撑伞行走的照片。模型返回的前三项都是同组连拍中的其他曝光帧，首位特征距离为 `0.036924`。样图缺少摄像头编号，界面显示 `UNKNOWN`。点击截图可放大查看候选与复核控件。
+这次 Market-1501 查询返回了 **12 个候选**。排在首位的图片来自摄像头 C5，特征距离为 `0.074702`，检索记录的状态为“需进一步复核”。点击截图可查看原图。
 
-步行照片裁自 Eadweard Muybridge 的《Woman Opening Parasol》第 38 版，另外两张候选为 scikit-image 的 `astronaut` 和 `camera` 示例照片。[大都会艺术博物馆藏品原图](https://www.metmuseum.org/art/collection/search/268623) · [scikit-image 照片来源](https://scikit-image.org/docs/stable/api/skimage.data.html)
+截图中的查询图与候选图来自 Liang Zheng 等人发布的 Market-1501 数据集（ICCV 2015）。[Market-1501 项目页](https://zheng-lab-anu.github.io/Project/project_reid.html)
 
 <details>
 <summary>查看新建检索和复核记录截图</summary>
@@ -17,9 +17,9 @@
 
 [![新建检索页面，包含图片上传区与检索条件](docs/preview.png)](docs/preview.png)
 
-**检索记录**　审核人员可以按复核状态筛选任务，打开详情回看候选与备注。
+**检索记录**　以下是另一条检索记录的示例。审核人员可以按复核状态筛选任务，打开详情回看候选与备注。
 
-[![检索记录页面，展示本次运行产生的记录](docs/review-history.png)](docs/review-history.png)
+[![检索记录页面中的独立任务示例](docs/review-history.png)](docs/review-history.png)
 
 </details>
 

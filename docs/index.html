@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="通过一次本地运行的三张截图，查看 CrossLens 的跨镜头检索、候选复核与记录回查界面。">
+  <meta name="description" content="查看 CrossLens 工作台的 Market-1501 查询结果、新建检索表单与检索记录示例。">
   <title>CrossLens · 跨镜头检索辅助工作台</title>
   <link rel="stylesheet" href="showcase.css">
 </head>
@@ -30,12 +30,12 @@
         <figcaption>
           <div>
             <h2>候选结果与人工复核</h2>
-            <p>以一张撑伞行走的照片发起检索，模型从 5 张样图中排出候选。前三项为同组连拍的其他曝光帧，首位特征距离为 0.036924。</p>
+            <p>这次 Market-1501 查询返回了 12 个候选。首位候选来自摄像头 C5，特征距离为 0.074702，检索记录的状态为“需进一步复核”。</p>
           </div>
-          <a class="original" href="search-results.png" aria-label="查看候选结果与人工复核原图">查看原图 <span aria-hidden="true">↗</span></a>
+          <a class="original" href="market1501-results.png" aria-label="查看 Market-1501 查询结果原图">查看原图 <span aria-hidden="true">↗</span></a>
         </figcaption>
-        <a class="snapshot" href="search-results.png" aria-label="放大候选结果与人工复核截图"><img src="search-results.png" alt="检索结果页面，目标图旁展示候选图片、位次、特征距离及人工复核控件。"></a>
-        <p class="credits">步行照片裁自 Eadweard Muybridge 的《Woman Opening Parasol》第 38 版，另两张候选取自 scikit-image。<a href="https://www.metmuseum.org/art/collection/search/268623">馆藏原图</a> · <a href="https://scikit-image.org/docs/stable/api/skimage.data.html">示例照片来源</a></p>
+        <a class="snapshot" href="market1501-results.png" aria-label="放大 Market-1501 查询结果截图"><img src="market1501-results.png" alt="Market-1501 查询结果，目标图旁展示来自摄像头 C5 等位置的候选、特征距离及人工复核控件。"></a>
+        <p class="credits">截图中的查询图与候选图来自 Liang Zheng 等人发布的 Market-1501 数据集（ICCV 2015）。<a href="https://zheng-lab-anu.github.io/Project/project_reid.html">Market-1501 项目页</a></p>
       </figure>
       <div class="other-captures">
         <figure class="capture">
@@ -52,11 +52,11 @@
           <figcaption>
             <div>
               <h2>检索记录</h2>
-              <p>按复核状态筛选任务，再打开记录查看候选与备注。</p>
+              <p>另一条检索记录的示例。可按复核状态筛选任务，再打开记录查看候选与备注。</p>
             </div>
             <a class="original" href="review-history.png" aria-label="查看检索记录原图">查看原图 <span aria-hidden="true">↗</span></a>
           </figcaption>
-          <a class="snapshot" href="review-history.png" aria-label="放大检索记录截图"><img loading="lazy" src="review-history.png" alt="检索记录列表，展示本次运行保存的检索任务及复核状态。"></a>
+          <a class="snapshot" href="review-history.png" aria-label="放大检索记录截图"><img loading="lazy" src="review-history.png" alt="检索记录列表，展示独立任务示例及复核状态。"></a>
         </figure>
       </div>
     </section>
