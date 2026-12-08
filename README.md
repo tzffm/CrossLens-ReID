@@ -2,9 +2,11 @@
 
 审核人员上传一张目标图片后，CrossLens 会在多个摄像头的图库中检索外观相近的候选。审核人员可以缩小摄像头范围，逐张查看排序依据，标记需要跟进的候选，再从历史记录中找回复核备注。
 
-![CrossLens 展示界面预览](docs/preview.png)
+[在线体验摄像头筛选与候选复核](https://tzffm.github.io/CrossLens-ReID/) · [产品设计与评估记录](docs/AI_PRODUCT_CASE.md)
 
-**浏览展示界面**　下载或克隆仓库后，用浏览器打开 `docs/index.html`，即可通过示例数据体验检索与复核流程。静态页面可离线使用。[展示页文件](docs/index.html) · [产品设计与评估记录](docs/AI_PRODUCT_CASE.md)
+[![CrossLens 展示界面预览](docs/preview.png)](https://tzffm.github.io/CrossLens-ReID/)
+
+展示页使用合成插画和预设排序。下载或克隆仓库后，也可以用浏览器打开 [docs/index.html](docs/index.html) 离线体验。
 
 ## 工作台能做什么
 
